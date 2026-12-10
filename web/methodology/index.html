@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Line One — Methodology, Source Provenance, and Verification</title>
+  <style>
+    :root {
+      --paper: #faf8f4; --surface: #ffffff; --soft: #f4f1ea; --ink: #18181b;
+      --ink-soft: #3f3f46; --muted: #6b6b76; --line: #e4dfd5;
+      --accent: #0f766e; --accent-bg: #edf8f6; --accent-line: #b4ddd7;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Cambria, serif;
+      --hebrew: "SBL Hebrew", "Ezra SIL", "Frank Ruehl CLM", "Times New Roman", serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.62; -webkit-font-smoothing: antialiased; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(250, 248, 244, 0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: 980px; margin: 0 auto; padding: 11px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-link { text-decoration: none; color: var(--ink); display: inline-flex; align-items: baseline; gap: 8px; }
+    .brand-link strong { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-link small { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .nav-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #0d625c; color: #fff; }
+
+    .wrap { max-width: 940px; margin: 0 auto; padding: 28px 18px 64px; }
+    .doc-head { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 12px; padding: 24px 26px; margin-bottom: 20px; }
+    .doc-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    h1 { margin: 6px 0 10px; font-family: var(--serif); font-size: clamp(24px, 3.6vw, 32px); line-height: 1.2; font-weight: 700; }
+    .abstract { margin: 0 0 14px; font-size: 14.8px; color: var(--ink-soft); max-width: 78ch; }
+    .meta-bar { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+    .meta-bar strong { color: var(--ink); }
+
+    section.block { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; margin-bottom: 18px; }
+    section.block h2 { margin: 0 0 10px; font-family: var(--serif); font-size: 20px; color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+    section.block h3 { margin: 16px 0 6px; font-family: var(--serif); font-size: 16px; color: var(--ink); }
+    section.block p { margin: 0 0 10px; font-size: 14.2px; color: var(--ink-soft); }
+    section.block ul, section.block ol { margin: 4px 0 12px; padding-left: 20px; font-size: 14px; color: var(--ink-soft); }
+    section.block li { margin-bottom: 5px; }
+    a { color: var(--accent); }
+
+    .auth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin: 12px 0; }
+    .auth-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--paper); display: flex; flex-direction: column; gap: 6px; }
+    .auth-card h3 { margin: 0; font-size: 15.5px; }
+    .auth-card p { margin: 0; font-size: 13.2px; }
+    .auth-meta { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--muted); word-break: break-word; }
+
+    .heb-sample { font-family: var(--hebrew); font-size: 23px; direction: rtl; text-align: right; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; color: var(--ink); }
+    .eq-box { background: var(--paper); border-left: 3px solid var(--accent); padding: 9px 13px; margin: 10px 0; font-family: var(--mono); font-size: 12.5px; color: var(--ink); overflow-x: auto; }
+    .note-box { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--muted); border-radius: 6px; padding: 11px 14px; font-size: 13.4px; color: var(--ink-soft); margin-top: 12px; }
+
+    .pmi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 8px; margin: 10px 0; }
+    .pmi-box { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 12.8px; }
+    .pmi-box strong { display: block; font-size: 12px; color: var(--ink); margin-bottom: 2px; }
+    .pmi-box .pmi-res { font-family: var(--mono); font-size: 12.5px; color: var(--accent); font-weight: 700; margin-bottom: 3px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0 12px; }
+    th, td { padding: 8px 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--soft); font-weight: 700; font-size: 11.8px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
+    code { font-family: var(--mono); font-size: 12px; background: var(--soft); padding: 1px 4px; border-radius: 3px; }
+    .table-wrap { overflow-x: auto; }
+    pre.code { background: #18181b; color: #f4f4f5; padding: 12px 14px; border-radius: 8px; font-family: var(--mono); font-size: 12px; overflow-x: auto; line-height: 1.55; margin: 8px 0 0; }
+
+    @media (max-width: 640px) {
+      .doc-head, section.block { padding: 16px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="/"><strong>LINE ONE</strong> <small>Methodology &amp; Provenance</small></a>
+      <div class="nav-btns">
+        <a class="btn" href="/">← Reader</a>
+        <a class="btn primary" href="Line-One-Technical-Exposition.pdf?v=4" target="_blank" rel="noopener">Technical Exposition (PDF)</a>
+        <a class="btn" href="https://github.com/coeusaa/line-one-engine" target="_blank" rel="noopener">GitHub Repository</a>
+        <a class="btn" href="source_manifest.json" target="_blank" rel="noopener">SHA-256 Manifest</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <header class="doc-head">
+      <div class="doc-kicker">Technical Methodology and Source Specification</div>
+      <h1>Methodology, Source Provenance, and Verification</h1>
+      <p class="abstract">Line One compiles all 39 books of the Hebrew Bible (Genesis through Malachi) through a deterministic software pipeline built from four peer-reviewed academic datasets. No large language model (LLM) or generative neural network is used to translate, reorder, or select biblical text. All source files are pinned by SHA-256 checksum, all morphosyntactic transformations are logged per verse, and all source code and tests are publicly inspectable.</p>
+      <div class="meta-bar">
+        <span><strong>Corpus:</strong> 39 books · 929 chapters · 23,213 verses</span>
+        <span><strong>Morphemes:</strong> 475,911 atoms (0 conservation failures)</span>
+        <span><strong>Source Integrity:</strong> 946 SHA-256 pinned files (531.7 MB)</span>
+        <span><strong>LLM Usage in Text:</strong> 0%</span>
+      </div>
+    </header>
+
+    <section class="block" id="sources">
+      <h2>1. Primary Textual and Lexical Sources</h2>
+      <p>Every Hebrew word, morphological tag, syntactic tree, lexical gloss, semantic domain, Septuagint alignment, and textual witness note is derived from four open academic datasets. Their institutional origins, pinned revisions, and licenses are listed below.</p>
+
+      <div class="auth-grid">
+        <article class="auth-card">
+          <h3>1.1 Leningrad Codex (1008 CE) — WLC / OSHB</h3>
+          <p><strong>Origin:</strong> The Leningrad Codex (National Library of Russia, St. Petersburg), copied in 1008 CE in the Masoretic ben Asher tradition, is the oldest complete manuscript of the Hebrew Bible and the standard base text underlying BHS, ESV, NIV, NASB, NRSV, and JPS.</p>
+          <p><strong>Role:</strong> Consonantal text, <em>niqqud</em> vowel pointing, Masoretic cantillation accents, and baseline morphological segmentation via the Open Scriptures Hebrew Bible (<code>morphhb</code>).</p>
+          <div class="auth-meta">morphhb-master.zip · commit 3d15126fb1ef · sha256 91b48ce9a37b… · WLC Public Domain / OSHB CC BY 4.0</div>
+        </article>
+
+        <article class="auth-card">
+          <h3>1.2 Westminster Hebrew Syntax &amp; UBS SDBH — MACULA</h3>
+          <p><strong>Origin:</strong> Constituent syntax trees produced by the Westminster Hebrew Institute, paired with semantic domains from the United Bible Societies Semantic Dictionary of Biblical Hebrew (SDBH), distributed by Clear-Bible.</p>
+          <p><strong>Role:</strong> Syntactic clause trees across all 929 chapters, verb argument frames, Septuagint (LXX) Greek alignments, and lexical semantic domains.</p>
+          <div class="auth-meta"><a href="https://github.com/Clear-Bible/macula-hebrew" target="_blank" rel="noopener">Clear-Bible/macula-hebrew</a> · commit 47db250bd55d · CC BY 4.0</div>
+        </article>
+
+        <article class="auth-card">
+          <h3>1.3 Tyndale House, Cambridge — STEPBible-Data</h3>
+          <p><strong>Origin:</strong> Biblical-languages research library in Cambridge, England (publishers of the Tyndale House Greek New Testament and the STEPBible academic corpus).</p>
+          <p><strong>Role:</strong> Disambiguated Extended Strong’s identifiers, literal morpheme glosses across Genesis–Malachi (<code>TAHOT</code>), plain-English morphology expansions, disambiguated proper names (<code>TIPNR</code>), and textual witness variants for the Dead Sea Scrolls, Samaritan Pentateuch, and Septuagint (<code>TEHMC</code>).</p>
+          <div class="auth-meta"><a href="https://github.com/STEPBible/STEPBible-Data" target="_blank" rel="noopener">STEPBible/STEPBible-Data</a> · commit 5de0a47f35f0 · CC BY 4.0</div>
+        </article>
+
+        <article class="auth-card">
+          <h3>1.4 Brown-Driver-Briggs (1906) — Open Scriptures</h3>
+          <p><strong>Origin:</strong> <em>A Hebrew and English Lexicon of the Old Testament</em> (Francis Brown, S. R. Driver, Charles A. Briggs; Oxford University Press, 1906), digitized and cross-indexed by Open Scriptures.</p>
+          <p><strong>Role:</strong> Full historical lexicon definitions, triliteral root indexing (used for chapter-wide root highlighting), and homograph-safe augmented Strong’s mappings (<code>AugIndex.xml</code>).</p>
+          <div class="auth-meta"><a href="https://github.com/openscriptures/HebrewLexicon" target="_blank" rel="noopener">openscriptures/HebrewLexicon</a> · commit 21c9add13bc7 · 1906 BDB Public Domain / XML CC BY 4.0</div>
+        </article>
+      </div>
+
+      <h3>1.5 Source Governance and Upstream Audits</h3>
+      <ul>
+        <li><strong>Exclusion of <code>TBESH</code>:</strong> STEPBible’s <code>TBESH</code> file contains an upstream Online Bible licensing restriction. It is excluded from ingestion; Brown-Driver-Briggs entries are parsed directly from the public-domain 1906 Open Scriptures XML.</li>
+        <li><strong>Homograph Disambiguation:</strong> Extended Strong’s identifiers from <code>TAHOT</code> are mapped through <code>AugIndex.xml</code> so distinct Hebrew roots sharing an identical Strong’s number do not merge definitions.</li>
+        <li><strong>Domain Mapping Verification:</strong> Upstream <code>domain-label-mapping-2.json</code> exhibited an alphabetical re-indexing offset. Domain decoding in <code>scripts/scholarly_sources.py</code> is pinned to canonical <code>domain-label-mapping-1.json</code> after verification against <code>sdbh-senses.xml</code>.</li>
+        <li><strong>Cryptographic Pinning:</strong> All 946 source files are recorded with SHA-256 hashes in <code>data/source_manifest.json</code> and validated by <code>tests/test_genesis_engine.py</code>.</li>
+      </ul>
+    </section>
+
+    <section class="block" id="pipeline">
+      <h2>2. Compilation Pipeline: Worked Example (Genesis 1:2)</h2>
+      <p>Each verse passes through three deterministic stages implemented in Python (<code>scripts/atom_resolver.py</code>, <code>scripts/tree_reorder.py</code>, <code>scripts/sense_ranker.py</code>). Repeated executions on identical inputs produce identical output.</p>
+
+      <h3>2.1 Morpheme Segmentation and Conservation Invariant</h3>
+      <div class="heb-sample">וְהָאָ֗רֶץ הָיְתָ֥ה תֹ֨הוּ֙ וָבֹ֔הוּ וְחֹ֖שֶׁךְ עַל־פְּנֵ֣י תְה֑וֹם וְר֣וּחַ אֱלֹהִ֔ים מְרַחֶ֖פֶת עַל־פְּנֵ֥י הַמָּֽיִם</div>
+      <p>Prefixed conjunctions, prepositions, definite articles, root stems, and pronominal suffixes are separated into atomic morphemes (for example, <code>וְהָאָרֶץ</code> decomposes into <code>וְ</code> + <code>הָ</code> + <code>אָרֶץ</code>). Genesis 1:2 yields 20 atoms. Every verse in the 23,213-verse corpus (including Biblical Aramaic passages in Daniel and Ezra) is validated against the conservation invariant <code>emitted ∪ explicitly_absorbed = source</code>, yielding <strong>0 conservation failures</strong> and <strong>0 unresolved tokens</strong> across 475,911 atoms. The default <strong>Rootline</strong> view renders these source atoms directly in Masoretic word order with no inserted English words.</p>
+
+      <h3>2.2 Constituent-Tree Syntax Linearization</h3>
+      <p>The <strong>English</strong> view linearizes Westminster Hebrew Syntax constituent trees using explicit rules in <code>scripts/tree_reorder.py</code>: finite VSO-to-SVO subject promotion, construct-chain resolution (<em>smichut</em>, for example <code>פְּנֵי תְהוֹם</code> → <em>surface of deep</em> and <code>פְּנֵי הַמָּיִם</code> → <em>the surface of the waters</em>), negated infinitive absolutes, existential and jussive <code>הָיָה</code>, Biblical Aramaic postpositive <code>-ā</code> fronting, Masoretic cantillation punctuation, and Masoretic poetic lineation. Every rule applied to a verse is logged and inspectable in the <strong>Trace</strong> view.</p>
+
+      <h3>2.3 Corpus-Grounded Sense Ranking (Leave-One-Out ±4-Word PMI)</h3>
+      <p>When lexicons document multiple English senses for a content lemma (noun, verb, adjective, or adverb), <code>scripts/sense_ranker.py</code> ranks candidate senses by counting co-occurrences with neighboring content lemmas within a symmetric ±4-word window across all 23,213 verses of the Tanakh. Counts from the target verse are subtracted (leave-one-out) to prevent self-leakage:</p>
+      <div class="eq-box">PMI_lex(s, n) = log2( P_-v(n | L, s) / P_-v(n) )<br>score(s) = prior(s) + min(2.2, Sum_{n in W(w)} PMI(s, n)) + 0.35 * ln(1 + f_s) / ln(1 + F_L)<br>P(s_i | W(w)) = exp((score_i - max_score) / T) / Sum_j exp((score_j - max_score) / T)</div>
+      <p>Where lexical co-occurrence is sparse, scoring falls back deterministically to UBS SDBH semantic-domain PMI bounded to <code>[-1.0, 1.8]</code>. The table below reports the computed output for <code>H7307</code> (<code>רוּחַ</code>, <em>rûaḥ</em>) across four verses under identical parameters without verse-specific overrides:</p>
+      <div class="pmi-grid">
+        <div class="pmi-box">
+          <strong>Genesis 1:2</strong>
+          <div class="pmi-res">wind 52% · spirit 39%</div>
+          <div>Neighbors: hovering, waters, Gods. Dual sense displayed.</div>
+        </div>
+        <div class="pmi-box">
+          <strong>Genesis 41:38</strong>
+          <div class="pmi-res">spirit 63%</div>
+          <div>Context: Pharaoh speaking of Joseph.</div>
+        </div>
+        <div class="pmi-box">
+          <strong>Exodus 10:13</strong>
+          <div class="pmi-res">wind 60%</div>
+          <div>Neighbors: east, drove, locusts.</div>
+        </div>
+        <div class="pmi-box">
+          <strong>1 Samuel 16:13</strong>
+          <div class="pmi-res">spirit 52%</div>
+          <div>Neighbors: YHWH, rushed, David.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="policy">
+      <h2>3. Explicit Lexical Policy and Scope Limitations</h2>
+      <p>Eight high-frequency Strong’s lemmas use explicit base displays defined in <code>scripts/scholarly_sources.py</code> and served dynamically from <code>/api/provenance</code>. All other multi-sense displays remain user-overridable inline.</p>
+      <div class="table-wrap">
+        <table id="policy-table">
+          <thead>
+            <tr>
+              <th>Strong’s</th>
+              <th>Default Display</th>
+              <th>Lexical Range</th>
+              <th>Documented Basis</th>
+            </tr>
+          </thead>
+          <tbody id="policy-tbody">
+            <tr><td><code>H3068</code></td><td><strong>YHWH</strong></td><td>YHWH (divine name)</td><td>Preserves the Hebrew Tetragrammaton rather than substituting the title "the LORD."</td></tr>
+            <tr><td><code>H430</code></td><td><strong>Gods</strong></td><td>God / gods / Elohim</td><td>Preserves morphological plurality; user-switchable in the toolbar (Gods / Elohim / God).</td></tr>
+            <tr><td><code>H853</code></td><td><strong>→</strong></td><td>definite direct-object marker (<em>et</em>)</td><td>Preserves Hebrew <code>אֵת</code> as an inspectable marker rather than omitting it.</td></tr>
+            <tr><td><code>H8064</code></td><td><strong>skies</strong></td><td>skies / heavens</td><td>Reflects plural/dual morphology; surfaces <em>heavens</em> when corpus PMI favors it.</td></tr>
+            <tr><td><code>H776</code></td><td><strong>land</strong></td><td>land / earth / ground</td><td>Maintains lexical consistency for <em>eretz</em> while surfacing <em>earth</em> via corpus PMI.</td></tr>
+            <tr><td><code>H7307</code></td><td><strong>spirit/wind</strong></td><td>spirit / wind / breath</td><td>Retains concurrent physical and non-physical lexical domains.</td></tr>
+            <tr><td><code>H127</code></td><td><strong>ground</strong></td><td>ground / arable soil</td><td>Preserves visible triliteral root correspondence with <em>adam</em> (human).</td></tr>
+            <tr><td><code>H6763</code></td><td><strong>side</strong></td><td>side / rib / flank</td><td>Reflects general Tanakh usage rather than narrowing Gen 2:21–22 exclusively to "rib."</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-box">
+        <strong>Scope Limitations:</strong> A deterministic morphosyntactic pipeline documents lexical range, morphology, clause structure, and witness variants; it does not resolve figurative idioms, historical-critical background, discourse pragmatics, or theological exegesis. The canonical text layer uses 0% LLM generation. Any optional narrated study audio is maintained separately as a companion layer grounded in these deterministic records.
+      </div>
+    </section>
+
+    <section class="block" id="verification">
+      <h2>4. Independent Verification and Reproducibility</h2>
+      <h3>4.1 Programmatic Verification</h3>
+      <p>The parser, syntax engine, PMI ranker, manifest verifier, and unit test suite are publicly available at <a href="https://github.com/coeusaa/line-one-engine" target="_blank" rel="noopener">github.com/coeusaa/line-one-engine</a>, alongside the live <a href="source_manifest.json" target="_blank" rel="noopener">946-file SHA-256 manifest</a> and <a href="/api/provenance" target="_blank" rel="noopener">/api/provenance</a> endpoint:</p>
+      <pre class="code">git clone https://github.com/coeusaa/line-one-engine.git
+cd line-one-engine
+python3 -m unittest tests/test_genesis_engine.py -v
+python3 scripts/audit_tanakh.py
+python3 scripts/rule_diff.py</pre>
+
+      <h3>4.2 Benchmark Citations for Manual Cross-Reference</h3>
+      <p>Readers may verify Line One’s morphology, Strong’s identifiers, lexicon entries, and textual variants directly against <em>Biblia Hebraica Stuttgartensia</em> (BHS), STEPBible, Sefaria, or Brown-Driver-Briggs:</p>
+      <ul>
+        <li><a href="/#Gen.1.2">Genesis 1:2</a> — 20 segmented Leningrad morphemes, <code>H7307</code> sense distribution, construct chains <code>פְּנֵי תְהוֹם</code> and <code>פְּנֵי הַמָּיִם</code>.</li>
+        <li><a href="/#Gen.4.8">Genesis 4:8</a> — <code>TEHMC</code> witness divergence between Leningrad MT and Samaritan Pentateuch, Septuagint, and Syriac witnesses.</li>
+        <li><a href="/#Exod.3.14">Exodus 3:14</a> — Strong’s <code>H1961</code>, BDB lexical entries, and Westminster verbal parsing for <code>אֶהְיֶה אֲשֶׁר אֶהְיֶה</code>.</li>
+      </ul>
+
+      <h3>4.3 Full Specification Document</h3>
+      <p><a href="Line-One-Technical-Exposition.pdf?v=4" target="_blank" rel="noopener">Line-One-Technical-Exposition.pdf?v=4</a> · <a href="Line-One-Technical-Exposition.md" target="_blank" rel="noopener">Markdown specification (Line-One-Technical-Exposition.md)</a> · <a href="source_manifest.json" target="_blank" rel="noopener">946-File SHA-256 Manifest (JSON)</a></p>
+    </section>
+  </main>
+
+  <script>
+    (function hydrateLivePolicy() {
+      const xhr = new XMLHttpRequest();
+      xhr.open("GET", "/api/provenance", true);
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4 || xhr.status !== 200) return;
+        try {
+          const data = JSON.parse(xhr.responseText);
+          const pol = data && data.lexical_policy;
+          const tbody = document.getElementById("policy-tbody");
+          if (!pol || !tbody) return;
+          const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          tbody.innerHTML = Object.entries(pol).map(([num, p]) =>
+            "<tr><td><code>H" + esc(num) + "</code></td><td><strong>" + esc(p.display) + "</strong></td><td>" + esc(p.gloss) + "</td><td>" + esc(p.reason) + "</td></tr>"
+          ).join("");
+        } catch (_) {}
+      };
+      xhr.send();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Line One — The Original Hebrew Bible (Old Testament)</title>
+  <link rel="stylesheet" href="style.css?v=5.13">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row main-nav">
+      <button type="button" class="brand brand-home" id="go-home" title="Return to Line One cover &amp; 39-book contents">
+        <span class="eyebrow" id="scope-label">Genesis 1</span>
+        <span class="brand-lockup"><strong>LINE ONE</strong> <small>Hebrew Bible</small></span>
+      </button>
+      <div class="chapter-nav" aria-label="Book and chapter navigation">
+        <button type="button" class="icon-btn" id="prev-chapter" title="Previous chapter ([)" aria-label="Previous chapter">‹</button>
+        <select id="book-select" aria-label="Book">
+          <option value="Gen">Genesis</option>
+        </select>
+        <select id="chapter-select" aria-label="Chapter">
+          <option value="1">Ch. 1</option>
+        </select>
+        <button type="button" class="icon-btn" id="next-chapter" title="Next chapter (])" aria-label="Next chapter">›</button>
+      </div>
+      <div class="utility-actions">
+        <button type="button" class="pill-btn" id="back-jump-btn" hidden>← Back</button>
+        <button type="button" class="pill-btn" id="open-search" aria-label="Search Hebrew Bible" title="Search (/)">Search</button>
+        <button type="button" class="pill-btn" id="open-study" aria-label="Open My Study notes, bookmarks, and highlights">My Study</button>
+        <button type="button" class="pill-btn" id="open-guide" aria-label="Vision and how Line One works">Guide</button>
+        <button type="button" class="pill-btn" id="open-sources" aria-label="Sources and method">Sources</button>
+        <button type="button" class="pill-btn auth-nav-btn" id="open-auth" aria-label="Sign in or account">Sign In</button>
+      </div>
+    </div>
+
+    <div class="topbar-row mode-bar">
+      <div class="view-controls" role="group" aria-label="Reading mode">
+        <button type="button" data-mode="rootatoms" class="active">Rootline</button>
+        <button type="button" data-mode="lineone">English</button>
+        <button type="button" data-mode="parallel">Parallel</button>
+        <button type="button" data-mode="hebrew">Hebrew</button>
+        <button type="button" data-mode="trace">Trace</button>
+      </div>
+      <div class="reading-toggles" role="group" aria-label="Reading options">
+        <label class="toggle-chip" id="toggle-markers-wrap" hidden title="Show Hebrew direct-object markers (→) and close-call alternates in English">
+          <input type="checkbox" id="toggle-markers" checked>
+          <span>→ cues</span>
+        </label>
+        <label class="toggle-chip" id="toggle-hebrew-wrap" hidden title="Show Masoretic Hebrew text above each English verse">
+          <input type="checkbox" id="toggle-hebrew">
+          <span>+ Hebrew</span>
+        </label>
+        <label class="toggle-chip" id="toggle-rootline-wrap" hidden title="Include Rootline between Hebrew and English in Parallel mode">
+          <input type="checkbox" id="toggle-rootline">
+          <span>+ Rootline</span>
+        </label>
+        <label class="toggle-chip" title="Highlight words sharing the same 3-letter Hebrew root across this chapter">
+          <input type="checkbox" id="toggle-roots">
+          <span>Roots</span>
+        </label>
+        <button type="button" class="pill-btn small" id="active-root-pill" hidden title="Click to clear Hebrew root highlight"></button>
+        <button type="button" class="pill-btn small" id="reset-choices-btn" hidden title="Reset personal word selections to defaults">Reset (0)</button>
+        <select id="elohim-select" class="mini-select" aria-label="Elohim rendering" title="How to display Hebrew Elohim (morphologically plural)">
+          <option value="Gods">אלהים: Gods</option>
+          <option value="Elohim">אלהים: Elohim</option>
+          <option value="God">אלהים: God</option>
+        </select>
+        <div class="view-controls compact" role="group" aria-label="Direction">
+          <button type="button" data-order="ltr" class="active">LTR</button>
+          <button type="button" data-order="rtl">RTL</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="entry-cover" class="entry-cover" hidden aria-label="Line One Front Cover"></section>
+
+  <div class="quick-legend" id="quick-legend">
+    <div class="quick-legend-items">
+      <span><i class="dot amber"></i> <strong>Yellow</strong> = more than one meaning (hover/tap to choose)</span>
+      <span><i class="dot teal"></i> <strong>Green</strong> = Hebrew grammar cue (<code>→</code> pointer or moved word)</span>
+      <span><i class="dot indigo"></i> <strong>Blue</strong> = same Hebrew word family</span>
+    </div>
+    <div class="quick-legend-actions">
+      <button type="button" class="link-btn" id="legend-open-guide">Vision &amp; how it works</button>
+      <button type="button" class="icon-close-btn" id="dismiss-legend" title="Hide color guide" aria-label="Hide color guide">×</button>
+    </div>
+  </div>
+
+  <main class="reader-layout">
+    <section id="verses" class="verses" aria-live="polite">
+      <article class="verse loading-verse">
+        <div class="verse-head"><span class="ref">Loading</span></div>
+        <p class="muted">Loading deterministic Masoretic + Westminster Syntax + TAHOT + BDB + SDBH Hebrew Bible…</p>
+      </article>
+    </section>
+
+    <aside class="inspector-rail" aria-label="Word inspector">
+      <div class="panel inspector" id="term-panel">
+        <div class="inspector-empty">
+          <h2>Word &amp; Grammar Inspector</h2>
+          <p class="muted">Tap any English word, Hebrew atom, or verse number to inspect exact morphology, Westminster syntax role, BDB lexical range, UBS SDBH domains, Septuagint Greek, manuscript variants, and occurrences across all 39 books of the Hebrew Bible.</p>
+          <div class="legend-mini">
+            <span><i class="swatch ambig"></i> Multi-sense Hebrew term (hover/tap to choose)</span>
+            <span><i class="swatch marker"></i> → Hebrew direct-object marker (אֵת)</span>
+            <span><i class="swatch moved"></i> Reordered from Hebrew syntax (English mode)</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="chapter-footer">
+    <button type="button" class="pill-btn" id="footer-prev">‹ Previous Chapter</button>
+    <span class="muted" id="footer-status">Genesis · Deterministic Scholarly Layer</span>
+    <button type="button" class="pill-btn" id="footer-next">Next Chapter ›</button>
+  </footer>
+
+  <div id="detail-modal" class="detail-modal" aria-hidden="true">
+    <div class="detail-backdrop" data-close-detail></div>
+    <section class="detail-sheet" role="dialog" aria-modal="true" aria-label="Word and verse details">
+      <div class="sheet-bar">
+        <span class="sheet-handle"></span>
+        <button type="button" class="detail-close" data-close-detail>Close</button>
+      </div>
+      <div id="detail-content"></div>
+    </section>
+  </div>
+
+  <div id="search-modal" class="detail-modal" aria-hidden="true">
+    <div class="detail-backdrop" data-close-search></div>
+    <section class="detail-sheet wide" role="dialog" aria-modal="true" aria-label="Search scripture">
+      <div class="sheet-bar">
+        <strong>Search Hebrew, English, Strong’s #, or Structural Tags</strong>
+        <button type="button" class="detail-close" data-close-search>Close</button>
+      </div>
+      <form id="search-form" class="search-form">
+        <input type="search" id="search-input" placeholder="e.g. spirit, Abram, 430, בראשית, Moriah…" autocomplete="off">
+        <select id="search-scope" aria-label="Search scope">
+          <option value="all">All 39 Books</option>
+          <option value="Torah">Torah (Gen–Deut)</option>
+          <option value="Gen">Genesis (1–50)</option>
+          <option value="Exod">Exodus (1–40)</option>
+          <option value="Lev">Leviticus (1–27)</option>
+          <option value="Num">Numbers (1–36)</option>
+          <option value="Deut">Deuteronomy (1–34)</option>
+        </select>
+        <button type="submit" class="active">Search</button>
+      </form>
+      <div class="quick-filters" aria-label="Structural filters">
+        <button type="button" class="filter-chip" data-tag-filter="VARIANT">Manuscript Variants</button>
+        <button type="button" class="filter-chip" data-tag-filter="ELO-PL-VERB">Elohim + Plural Verb</button>
+        <button type="button" class="filter-chip" data-tag-filter="INF-ABS">Infinitive Absolute</button>
+        <button type="button" class="filter-chip" data-tag-filter="SDBH-AMBIG">SDBH Multi-Sense</button>
+        <button type="button" class="filter-chip" data-tag-filter="ROOT-ECHO">Root Echoes</button>
+        <button type="button" class="filter-chip" data-tag-filter="VERS-DIFF">Versification Diffs</button>
+      </div>
+      <div id="search-results" class="search-results">
+        <p class="muted">Type a word or pick a structural filter above.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="sources-modal" class="detail-modal" aria-hidden="true">
+    <div class="detail-backdrop" data-close-sources></div>
+    <section class="detail-sheet wide" role="dialog" aria-modal="true" aria-label="Sources and methodology">
+      <div class="sheet-bar">
+        <strong>Pinned Scholarly Authorities &amp; Transparent Lexical Rules</strong>
+        <button type="button" class="detail-close" data-close-sources>Close</button>
+      </div>
+      <div id="sources-content" class="sources-content">
+        <p class="muted">Loading verified source manifest…</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="study-modal" class="detail-modal" aria-hidden="true">
+    <div class="detail-backdrop" data-close-study></div>
+    <section class="detail-sheet wide" role="dialog" aria-modal="true" aria-label="My Study workspace">
+      <div class="sheet-bar">
+        <strong>My Study Workspace · Bookmarks, Highlights &amp; Margin Notes</strong>
+        <button type="button" class="detail-close" data-close-study>Close</button>
+      </div>
+      <div id="study-modal-content" class="study-modal-content"></div>
+    </section>
+  </div>
+
+  <div id="auth-modal" class="detail-modal" aria-hidden="true">
+    <div class="detail-backdrop" data-close-auth></div>
+    <section class="detail-sheet auth-sheet" role="dialog" aria-modal="true" aria-label="Reader account">
+      <div class="sheet-bar">
+        <strong>Line One Reader Account</strong>
+        <button type="button" class="detail-close" data-close-auth>Close</button>
+      </div>
+      <div id="auth-modal-content" class="auth-modal-content"></div>
+    </section>
+  </div>
+
+  <div id="guide-modal" class="detail-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Vision and how Line One works">
+    <div class="detail-backdrop" data-close-guide></div>
+    <section class="detail-sheet wide">
+      <div class="sheet-bar">
+        <strong>Vision &amp; How Line One Works</strong>
+        <button type="button" class="detail-close" data-close-guide>Close</button>
+      </div>
+      <div class="guide-content">
+        <div class="guide-section vision-callout">
+          <h3>Why Line One Exists</h3>
+          <p><strong>“Sacred meaning begins with sacred form.”</strong> Line One is not a paraphrase, a commentary, or a conventional study Bible. It is a structural rendering of the Hebrew Bible—built to preserve every nuance, plural form, grammatical ambiguity, and syntactic tension as it appears in the original Hebrew.</p>
+          <p>Rather than resolving ambiguity, Line One preserves it; rather than smoothing tension, Line One reveals it. <em>Reverence begins not with interpretation, but with unflinching attention to the atomic form of the original sacred text—not for scholars alone, but for all who are willing to pay attention.</em></p>
+        </div>
+
+        <div class="guide-section">
+          <h3>Why it opens on Rootline</h3>
+          <p><strong>Rootline</strong> presents every Hebrew and Aramaic morpheme on its own card in original source order—with zero added words. Switch to <strong>English</strong> for natural Hebrew-equivalent sentence order (use <code>→ cues</code> to toggle direct-object pointers and inline close calls on or off), or choose <strong>Parallel</strong> to stack Masoretic Hebrew directly over English (toggle <code>+ Rootline</code> whenever you want all three layers).</p>
+        </div>
+
+        <div class="guide-section">
+          <h3>What the colors mean</h3>
+          <div class="guide-grid">
+            <div class="guide-card amber">
+              <strong>Yellow / Amber — More than one meaning</strong>
+              <p>The Hebrew word genuinely carries more than one English meaning here (like <em>wind</em> vs. <em>spirit</em>, or <em>side</em> vs. <em>rib</em>). Hover on desktop or tap on phone to compare choices and swap one inline.</p>
+            </div>
+            <div class="guide-card teal">
+              <strong>Green / Teal — Hebrew grammar cue</strong>
+              <p>In Rootline, green marks <code>→</code> (a Hebrew pointer word placed before direct objects that normal English deletes). In English mode, a dotted green underline marks a word moved from Hebrew order so English makes sense.</p>
+            </div>
+            <div class="guide-card indigo">
+              <strong>Blue / Indigo — Same Hebrew word family</strong>
+              <p>Turn on <strong>Roots</strong> (or click <em>Highlight root</em> on any word) to light up every word in the chapter built from the exact same Hebrew root—revealing wordplay English usually erases (like <em>human / ground</em> or <em>naked / crafty</em>).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <h3>How words and percentages are built (0% AI guessing)</h3>
+          <p>No language model invents translations here. Every single word across all 39 books (23,213 verses · 475,911 atoms) is compiled deterministically from the <strong>1008 AD Leningrad Codex</strong> (the exact Hebrew manuscript behind the ESV, NIV, NASB, and JPS) combined with peer-reviewed datasets from <strong>Westminster Theological Seminary</strong>, <strong>Tyndale House Cambridge</strong>, the <strong>United Bible Societies</strong>, and <strong>Oxford’s 1906 Brown-Driver-Briggs</strong> (946 SHA-256 pinned files).</p>
+          <p><a class="link-btn" href="/methodology/">Methodology &amp; Source Specification</a> · <a class="link-btn" href="/methodology/Line-One-Technical-Exposition.pdf?v=4" target="_blank" rel="noopener">Technical Exposition (PDF)</a></p>
+          <p>When a word has multiple scholarly meanings, the percentages come strictly from <strong>leave-one-out neighbor co-occurrence (PMI) across all 23,213 verses of the Old Testament</strong>. Close calls (runner-up ≥ 28%, like <em>wind 52%</em> vs. <em>spirit 39%</em> in Genesis 1:2) appear right on the word so you never miss a real translator toss-up.</p>
+        </div>
+
+        <div class="guide-section">
+          <h3>Personal Study Tools &amp; Shortcuts</h3>
+          <p>Use <strong>☆</strong> to bookmark any verse, the color dot to highlight in 4 calm study tones (Gold, Sage, Sky, Rose), and <strong>Note</strong> (or <strong>+ Margin note on word</strong> inside the Inspector) to write wide-margin notes right under the verse. Everything works immediately on this device, syncs across devices with a free account, and exports anytime to clean Markdown (<code>.md</code>).</p>
+          <p class="muted" style="font-size:12.5px"><strong>Desktop shortcuts:</strong> <code>[</code> / <code>]</code> previous/next chapter · <code>/</code> Search · <code>b</code> bookmark selected verse · <code>n</code> add margin note.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="sense-popover" class="sense-popover" role="dialog" aria-label="Ranked word meanings" aria-hidden="true"></div>
+  <script src="utils.js?v=5.13"></script>
+  <script src="cover.js?v=5.13"></script>
+  <script src="choices.js?v=5.13"></script>
+  <script src="prose.js?v=5.13"></script>
+  <script src="views.js?v=5.13"></script>
+  <script src="inspector.js?v=5.13"></script>
+  <script src="study.js?v=5.13"></script>
+  <script src="study_verse.js?v=5.13"></script>
+  <script src="study_events.js?v=5.13"></script>
+  <script src="account.js?v=5.13"></script>
+  <script src="app.js?v=5.13"></script>
+</body>
+</html>
