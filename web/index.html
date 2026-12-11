@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Line One: Hebrew Bible — Old Testament &amp; Tanakh</title>
-  <link rel="stylesheet" href="style.css?v=5.14">
+  <link rel="stylesheet" href="style.css?v=5.15">
 </head>
 <body>
   <header class="topbar">
@@ -35,14 +35,14 @@
 
     <div class="topbar-row mode-bar">
       <div class="view-controls" role="group" aria-label="Reading mode">
-        <button type="button" data-mode="rootatoms" class="active">Rootline</button>
+        <button type="button" data-mode="parallel" class="active">Parallel</button>
+        <button type="button" data-mode="rootatoms">Rootline</button>
         <button type="button" data-mode="lineone">English</button>
-        <button type="button" data-mode="parallel">Parallel</button>
         <button type="button" data-mode="hebrew">Hebrew</button>
         <button type="button" data-mode="trace">Trace</button>
       </div>
       <div class="reading-toggles" role="group" aria-label="Reading options">
-        <label class="toggle-chip" id="toggle-markers-wrap" hidden title="Show Hebrew direct-object markers (→) and close-call alternates in English">
+        <label class="toggle-chip" id="toggle-markers-wrap" title="Show Hebrew direct-object markers (→) and close-call alternates in English">
           <input type="checkbox" id="toggle-markers" checked>
           <span>→ cues</span>
         </label>
@@ -50,7 +50,7 @@
           <input type="checkbox" id="toggle-hebrew">
           <span>+ Hebrew</span>
         </label>
-        <label class="toggle-chip" id="toggle-rootline-wrap" hidden title="Include Rootline between Hebrew and English in Parallel mode">
+        <label class="toggle-chip" id="toggle-rootline-wrap" title="Include Rootline between Hebrew and English in Parallel mode">
           <input type="checkbox" id="toggle-rootline">
           <span>+ Rootline</span>
         </label>
@@ -211,8 +211,8 @@
         </div>
 
         <div class="guide-section">
-          <h3>Why it opens on Rootline</h3>
-          <p><strong>Rootline</strong> presents every Hebrew and Aramaic morpheme on its own card in original source order—with zero added words. Switch to <strong>English</strong> for natural Hebrew-equivalent sentence order (use <code>→ cues</code> to toggle direct-object pointers and inline close calls on or off), or choose <strong>Parallel</strong> to stack Masoretic Hebrew directly over English (toggle <code>+ Rootline</code> whenever you want all three layers).</p>
+          <h3>Reading modes: Parallel, Rootline, and English</h3>
+          <p><strong>Parallel</strong> (default) stacks the Masoretic Hebrew and transliteration directly above Line One English (toggle <code>+ Rootline</code> to add word-order cards between them). <strong>Rootline</strong> displays every Hebrew and Aramaic morpheme on its own card in strict Masoretic order with zero added words. <strong>English</strong> renders continuous prose, <strong>Hebrew</strong> shows the Masoretic text alone, and <strong>Trace</strong> lists every syntactic rule applied to each morpheme.</p>
         </div>
 
         <div class="guide-section">
@@ -236,7 +236,7 @@
         <div class="guide-section">
           <h3>How words and percentages are built (0% AI guessing)</h3>
           <p>No language model invents translations here. Every single word across all 39 books (23,213 verses · 475,911 atoms) is compiled deterministically from the <strong>1008 AD Leningrad Codex</strong> (the exact Hebrew manuscript behind the ESV, NIV, NASB, and JPS) combined with peer-reviewed datasets from <strong>Westminster Theological Seminary</strong>, <strong>Tyndale House Cambridge</strong>, the <strong>United Bible Societies</strong>, and <strong>Oxford’s 1906 Brown-Driver-Briggs</strong> (946 SHA-256 pinned files).</p>
-          <p><a class="link-btn" href="/methodology/">Methodology &amp; Source Specification</a> · <a class="link-btn" href="/methodology/Line-One-Technical-Exposition.pdf?v=4" target="_blank" rel="noopener">Technical Exposition (PDF)</a></p>
+          <p><a class="link-btn" href="/methodology/">Methodology &amp; Source Specification</a> · <a class="link-btn" href="/methodology/Line-One-Technical-Exposition.pdf?v=5" target="_blank" rel="noopener">Technical Exposition (PDF)</a></p>
           <p>When a word has multiple scholarly meanings, the percentages come strictly from <strong>leave-one-out neighbor co-occurrence (PMI) across all 23,213 verses of the Old Testament</strong>. Close calls (runner-up ≥ 28%, like <em>wind 52%</em> vs. <em>spirit 39%</em> in Genesis 1:2) appear right on the word so you never miss a real translator toss-up.</p>
         </div>
 
@@ -250,16 +250,16 @@
   </div>
 
   <div id="sense-popover" class="sense-popover" role="dialog" aria-label="Ranked word meanings" aria-hidden="true"></div>
-  <script src="utils.js?v=5.14"></script>
-  <script src="cover.js?v=5.14"></script>
-  <script src="choices.js?v=5.14"></script>
-  <script src="prose.js?v=5.14"></script>
-  <script src="views.js?v=5.14"></script>
-  <script src="inspector.js?v=5.14"></script>
-  <script src="study.js?v=5.14"></script>
-  <script src="study_verse.js?v=5.14"></script>
-  <script src="study_events.js?v=5.14"></script>
-  <script src="account.js?v=5.14"></script>
-  <script src="app.js?v=5.14"></script>
+  <script src="utils.js?v=5.15"></script>
+  <script src="cover.js?v=5.15"></script>
+  <script src="choices.js?v=5.15"></script>
+  <script src="prose.js?v=5.15"></script>
+  <script src="views.js?v=5.15"></script>
+  <script src="inspector.js?v=5.15"></script>
+  <script src="study.js?v=5.15"></script>
+  <script src="study_verse.js?v=5.15"></script>
+  <script src="study_events.js?v=5.15"></script>
+  <script src="account.js?v=5.15"></script>
+  <script src="app.js?v=5.16"></script>
 </body>
 </html>

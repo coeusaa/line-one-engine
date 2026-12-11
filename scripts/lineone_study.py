@@ -28,7 +28,7 @@ def init_study_schema(dsn: str = DEFAULT_DSN) -> None:
                 book_code text not null default 'Gen',
                 chapter integer not null default 1,
                 verse_id text,
-                mode text not null default 'rootatoms',
+                mode text not null default 'parallel',
                 lens text not null default 'scholarly',
                 reading_order text not null default 'ltr',
                 elohim_style text not null default 'Gods',
@@ -165,9 +165,9 @@ def upsert_user_state(user_id: int, data: dict[str, Any], dsn: str = DEFAULT_DSN
     book_code = str(data.get("book_code") or "Gen").strip()[:12]
     chapter = max(1, min(150, int(data.get("chapter") or 1)))
     verse_id = (str(data.get("verse_id")).strip()[:32] if data.get("verse_id") else None)
-    mode = str(data.get("mode") or "rootatoms")
+    mode = str(data.get("mode") or "parallel")
     if mode not in VALID_MODES:
-        mode = "rootatoms"
+        mode = "parallel"
     lens = str(data.get("lens") or "scholarly")
     if lens not in VALID_LENSES:
         lens = "scholarly"

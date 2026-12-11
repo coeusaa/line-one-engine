@@ -24,7 +24,7 @@ Standard English translations of the Hebrew Bible produce a single continuous ta
 3. **Omitted grammatical particles:** The Hebrew definite direct-object marker אֵת (*ʾēt*) has no English lexical equivalent and is customarily omitted.
 4. **Root-family correspondence:** Hebrew narrative and poetry employ repeated triliteral roots across adjacent clauses (for example, אָדָם / אֲדָמָה; עָרוּם / עָרוּם; מוֹת תָּמוּת). Varying English glosses obscure these morphological cognates.
 
-Line One separates the source-order representation from the English clause-order representation. The default view (**Rootline**) displays each Hebrew or Aramaic morpheme in Masoretic scroll order without inserted English words. The **English** view applies deterministic constituent-tree ordering rules derived from Westminster Hebrew Syntax. The **Trace** view enumerates every transformation rule applied to each morpheme, and the word inspector exposes all underlying lexicon entries, syntactic roles, Septuagint parallels, and textual witness notes.
+Line One separates the source-order representation from the English clause-order representation. The default view (**Parallel**) displays Masoretic Hebrew stacked directly above English; **Rootline** displays each Hebrew or Aramaic morpheme in Masoretic scroll order without inserted English words. The **English** view applies deterministic constituent-tree ordering rules derived from Westminster Hebrew Syntax. The **Trace** view enumerates every transformation rule applied to each morpheme, and the word inspector exposes all underlying lexicon entries, syntactic roles, Septuagint parallels, and textual witness notes.
 
 ---
 

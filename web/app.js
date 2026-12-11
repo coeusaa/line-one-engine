@@ -4,7 +4,7 @@ const state = {
   books: [],
   book: "Gen",
   chapter: 1,
-  mode: "rootatoms",
+  mode: "parallel",
   order: "ltr",
   showMarkers: true,
   showHebrew: false,
@@ -601,7 +601,7 @@ async function openSourcesModal() {
     <div class="signal-card explicit">
       <strong>Verified Deterministic Pipeline (${data.manifest?.checked_files || 0} SHA-256 Pinned Source Files)</strong>
       ${notes.map((n) => `<div>• ${escapeHtml(n)}</div>`).join("")}
-      <div style="margin-top:8px"><a class="link-btn" href="/methodology/">Methodology &amp; Source Specification</a> · <a class="link-btn" href="/methodology/Line-One-Technical-Exposition.pdf?v=4" target="_blank" rel="noopener">Technical Exposition (PDF)</a></div>
+      <div style="margin-top:8px"><a class="link-btn" href="/methodology/">Methodology &amp; Source Specification</a> · <a class="link-btn" href="/methodology/Line-One-Technical-Exposition.pdf?v=5" target="_blank" rel="noopener">Technical Exposition (PDF)</a></div>
     </div>
     <h3 style="margin:6px 0 0;font-size:14px">Admitted Scholarly Authorities</h3>
     ${srcCards}

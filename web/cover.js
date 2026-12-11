@@ -229,7 +229,7 @@ function renderEntryCover(books, onOpenPassage, onOpenGuide, onOpenSources, onOp
           <div class="how-card">
             <span class="how-step">03 · Visible Syntax</span>
             <strong>Rootline First, English Auditable</strong>
-            <p>Open on <em>Rootline</em> to read every Hebrew and Aramaic word in original order (LTR or native RTL) with zero added words. Switch to <em>English</em> or <em>Parallel</em> for deterministic Westminster syntax order, <code>→</code> object cues, and Masoretic cantillation poetry.</p>
+            <p>Open on <em>Parallel</em> to read Masoretic Hebrew directly above English, or switch to <em>Rootline</em> for strict Hebrew word order (LTR or native RTL) with zero added words. Deterministic Westminster syntax rules, <code>→</code> object cues, and Masoretic cantillation poetry remain inspectable in every view.</p>
           </div>
           <div class="how-card">
             <span class="how-step">04 · Honest Ambiguity</span>

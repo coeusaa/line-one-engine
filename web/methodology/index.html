@@ -76,7 +76,7 @@
       <a class="brand-link" href="/"><strong>LINE ONE</strong> <small>Methodology &amp; Provenance</small></a>
       <div class="nav-btns">
         <a class="btn" href="/">← Reader</a>
-        <a class="btn primary" href="Line-One-Technical-Exposition.pdf?v=4" target="_blank" rel="noopener">Technical Exposition (PDF)</a>
+        <a class="btn primary" href="Line-One-Technical-Exposition.pdf?v=5" target="_blank" rel="noopener">Technical Exposition (PDF)</a>
         <a class="btn" href="https://github.com/coeusaa/line-one-engine" target="_blank" rel="noopener">GitHub Repository</a>
         <a class="btn" href="source_manifest.json" target="_blank" rel="noopener">SHA-256 Manifest</a>
       </div>
@@ -145,7 +145,7 @@
 
       <h3>2.1 Morpheme Segmentation and Conservation Invariant</h3>
       <div class="heb-sample">וְהָאָ֗רֶץ הָיְתָ֥ה תֹ֨הוּ֙ וָבֹ֔הוּ וְחֹ֖שֶׁךְ עַל־פְּנֵ֣י תְה֑וֹם וְר֣וּחַ אֱלֹהִ֔ים מְרַחֶ֖פֶת עַל־פְּנֵ֥י הַמָּֽיִם</div>
-      <p>Prefixed conjunctions, prepositions, definite articles, root stems, and pronominal suffixes are separated into atomic morphemes (for example, <code>וְהָאָרֶץ</code> decomposes into <code>וְ</code> + <code>הָ</code> + <code>אָרֶץ</code>). Genesis 1:2 yields 20 atoms. Every verse in the 23,213-verse corpus (including Biblical Aramaic passages in Daniel and Ezra) is validated against the conservation invariant <code>emitted ∪ explicitly_absorbed = source</code>, yielding <strong>0 conservation failures</strong> and <strong>0 unresolved tokens</strong> across 475,911 atoms. The default <strong>Rootline</strong> view renders these source atoms directly in Masoretic word order with no inserted English words.</p>
+      <p>Prefixed conjunctions, prepositions, definite articles, root stems, and pronominal suffixes are separated into atomic morphemes (for example, <code>וְהָאָרֶץ</code> decomposes into <code>וְ</code> + <code>הָ</code> + <code>אָרֶץ</code>). Genesis 1:2 yields 20 atoms. Every verse in the 23,213-verse corpus (including Biblical Aramaic passages in Daniel and Ezra) is validated against the conservation invariant <code>emitted ∪ explicitly_absorbed = source</code>, yielding <strong>0 conservation failures</strong> and <strong>0 unresolved tokens</strong> across 475,911 atoms. The <strong>Rootline</strong> view renders these source atoms directly in Masoretic word order with no inserted English words; the default <strong>Parallel</strong> view stacks Masoretic Hebrew above English.</p>
 
       <h3>2.2 Constituent-Tree Syntax Linearization</h3>
       <p>The <strong>English</strong> view linearizes Westminster Hebrew Syntax constituent trees using explicit rules in <code>scripts/tree_reorder.py</code>: finite VSO-to-SVO subject promotion, construct-chain resolution (<em>smichut</em>, for example <code>פְּנֵי תְהוֹם</code> → <em>surface of deep</em> and <code>פְּנֵי הַמָּיִם</code> → <em>the surface of the waters</em>), negated infinitive absolutes, existential and jussive <code>הָיָה</code>, Biblical Aramaic postpositive <code>-ā</code> fronting, Masoretic cantillation punctuation, and Masoretic poetic lineation. Every rule applied to a verse is logged and inspectable in the <strong>Trace</strong> view.</p>
@@ -227,7 +227,7 @@ python3 scripts/rule_diff.py</pre>
       </ul>
 
       <h3>4.3 Full Specification Document</h3>
-      <p><a href="Line-One-Technical-Exposition.pdf?v=4" target="_blank" rel="noopener">Line-One-Technical-Exposition.pdf?v=4</a> · <a href="Line-One-Technical-Exposition.md" target="_blank" rel="noopener">Markdown specification (Line-One-Technical-Exposition.md)</a> · <a href="source_manifest.json" target="_blank" rel="noopener">946-File SHA-256 Manifest (JSON)</a></p>
+      <p><a href="Line-One-Technical-Exposition.pdf?v=5" target="_blank" rel="noopener">Line-One-Technical-Exposition.pdf</a> · <a href="Line-One-Technical-Exposition.md" target="_blank" rel="noopener">Markdown specification (Line-One-Technical-Exposition.md)</a> · <a href="source_manifest.json" target="_blank" rel="noopener">946-File SHA-256 Manifest (JSON)</a></p>
     </section>
   </main>
 

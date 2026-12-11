@@ -67,12 +67,20 @@ def run(url: str, screenshot_dir: Path | None = None) -> dict:
             checks.append("desktop: Cover shows Vision, 4-step How It Works, and 39-book TOC")
 
             page.locator('#entry-cover [data-cover-open-book="Gen"]').first.click()
-            page.locator("#v-Gen\\.1\\.1 .literal-token").first.wait_for(state="visible")
+            page.locator("#v-Gen\\.1\\.1 .parallel-stack").wait_for(state="visible")
             assert page.locator("#book-select option").count() == 39, "Expected 39 books"
             assert page.locator(".verse").count() == 31, "Expected 31 verses in Genesis 1"
-            assert "active" in (page.locator('[data-mode="rootatoms"]').get_attribute("class") or ""), "Expected Rootline as default active mode"
-            assert page.locator("#quick-legend").is_visible(), "Expected plain-English quick legend visible"
-            checks.append("desktop: Cover enters Rootline default cleanly")
+            mode_order = page.eval_on_selector_all(".mode-bar [data-mode]", "els => els.map(e => e.dataset.mode)")
+            assert mode_order == ["parallel", "rootatoms", "lineone", "hebrew", "trace"], f"Unexpected mode tab order: {mode_order}"
+            assert "active" in (page.locator('[data-mode="parallel"]').get_attribute("class") or ""), "Expected Parallel as default active mode"
+            assert page.locator("#toggle-rootline-wrap").is_visible(), "Expected + Rootline toggle visible in Parallel default"
+            assert page.locator("#v-Gen\\.1\\.1 .literal-token").count() == 0, "Expected Rootline OFF by default in Parallel"
+            assert page.locator("#quick-legend").is_visible(), "Expected quick legend visible"
+            checks.append("desktop: Cover enters Parallel default cleanly (tab order: Parallel | Rootline | English | Hebrew | Trace)")
+
+            # Switch to Rootline (tab #2) for RTL geometry & stacked dual-meaning verification
+            page.locator('[data-mode="rootatoms"]').click()
+            page.locator("#v-Gen\\.1\\.1 .literal-token").first.wait_for(state="visible")
 
             # Verify REAL RTL bounding-box geometry on Rootline
             a1_ltr = page.locator("#v-Gen\\.1\\.2 .literal-token").nth(0).bounding_box()
@@ -194,12 +202,14 @@ def run(url: str, screenshot_dir: Path | None = None) -> dict:
             phone.locator("#entry-cover .cover-title").wait_for(state="visible")
             assert phone.locator("#entry-cover .cover-vision").is_visible()
             phone.locator('#entry-cover [data-cover-open-book="Gen"]').first.click()
-            phone.locator("#v-Gen\\.1\\.1 .literal-token").first.wait_for(state="visible")
+            phone.locator("#v-Gen\\.1\\.1 .parallel-stack").wait_for(state="visible")
             box = phone.locator("#chapter-select").bounding_box()
             assert box and box["y"] < 140, f"Mobile chapter selector buried at y={box}"
-            checks.append(f"mobile: Cover (with Vision) enters Rootline with sticky nav (y={round(box['y'], 1)}px)")
+            checks.append(f"mobile: Cover enters Parallel default with sticky nav (y={round(box['y'], 1)}px)")
 
-            # Tap Rootline chip -> Inspector bottom sheet -> tap '+ Margin note on word'
+            # Switch to Rootline -> tap chip -> Inspector bottom sheet -> tap '+ Margin note on word'
+            phone.locator('[data-mode="rootatoms"]').click()
+            phone.locator("#v-Gen\\.1\\.2 .literal-token.has-choices").first.wait_for(state="visible")
             phone.locator("#v-Gen\\.1\\.2 .literal-token.has-choices").first.click()
             assert phone.locator("#detail-modal").get_attribute("aria-hidden") == "false"
             assert phone.locator("#detail-content .choices-box").is_visible()
