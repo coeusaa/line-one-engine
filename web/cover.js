@@ -2,6 +2,36 @@
 
 const COVER_SKIP_PREF = "lineone_skip_cover_v1";
 const LAST_POS_PREF = "lineone_last_pos_v1";
+const CANON_ORDER_PREF = "lineone_canon_order_v1";
+
+const TANAKH_SECTIONS = [
+  {
+    name: "Torah (Instruction)",
+    books: ["Gen", "Exod", "Lev", "Num", "Deut"],
+  },
+  {
+    name: "Nevi’im (Prophets)",
+    books: ["Josh", "Judg", "1Sam", "2Sam", "1Kgs", "2Kgs", "Isa", "Jer", "Ezek", "Hos", "Joel", "Amos", "Obad", "Jonah", "Mic", "Nah", "Hab", "Zeph", "Hag", "Zech", "Mal"],
+  },
+  {
+    name: "Ketuvim (Writings)",
+    books: ["Ps", "Prov", "Job", "Song", "Ruth", "Lam", "Eccl", "Esth", "Dan", "Ezra", "Neh", "1Chr", "2Chr"],
+  },
+];
+
+function getCanonOrderPref() {
+  try {
+    return window.localStorage.getItem(CANON_ORDER_PREF) === "tanakh" ? "tanakh" : "ot";
+  } catch (_) {
+    return "ot";
+  }
+}
+
+function setCanonOrderPref(val) {
+  try {
+    window.localStorage.setItem(CANON_ORDER_PREF, val === "tanakh" ? "tanakh" : "ot");
+  } catch (_) {}
+}
 
 const CANON_SECTIONS = [
   {
@@ -94,7 +124,9 @@ function renderEntryCover(books, onOpenPassage, onOpenGuide, onOpenSources, onOp
       <span class="featured-desc">${escapeHtml(p.desc)}</span>
     </button>`).join("");
 
-  const tocHtml = CANON_SECTIONS.map((sec) => {
+  const canonOrder = getCanonOrderPref();
+  const activeSections = canonOrder === "tanakh" ? TANAKH_SECTIONS : CANON_SECTIONS;
+  const tocHtml = activeSections.map((sec) => {
     const pills = sec.books
       .filter((code) => byCode.has(code))
       .map((code) => {
@@ -113,7 +145,7 @@ function renderEntryCover(books, onOpenPassage, onOpenGuide, onOpenSources, onOp
       <div class="cover-hero">
         <div class="cover-kicker">LINE ONE FAMILY · CANONICAL EDITION · 0% AI TRANSLATION</div>
         <h1 class="cover-title">LINE ONE</h1>
-        <p class="cover-subtitle">The Original Hebrew Bible <span>(Old Testament)</span></p>
+        <p class="cover-subtitle">The Original Hebrew Bible <span>(Old Testament &amp; Tanakh)</span></p>
         <p class="cover-lead">A structural rendering of all 39 books—Genesis through Malachi—built to preserve the grammar, plurality, and lexical tension of the original Hebrew. Compiled 100% deterministically from pinned scholarly manuscripts and lexicons.</p>
 
         <div class="cover-actions">
@@ -213,7 +245,13 @@ function renderEntryCover(books, onOpenPassage, onOpenGuide, onOpenSources, onOp
       </section>
 
       <section class="cover-section">
-        <h2>All 39 Books of the Hebrew Bible</h2>
+        <div class="section-head-row">
+          <h2>All 39 Books of the Hebrew Bible</h2>
+          <div class="view-controls compact" role="group" aria-label="Book order">
+            <button type="button" data-canon-order="ot" class="${canonOrder === "ot" ? "active" : ""}">Old Testament Order</button>
+            <button type="button" data-canon-order="tanakh" class="${canonOrder === "tanakh" ? "active" : ""}">Tanakh Order</button>
+          </div>
+        </div>
         <div class="toc-sections">${tocHtml}</div>
       </section>
 
@@ -254,4 +292,10 @@ function renderEntryCover(books, onOpenPassage, onOpenGuide, onOpenSources, onOp
   if (aBtn && typeof onOpenAuth === "function") aBtn.addEventListener("click", onOpenAuth);
   const stBtn = document.getElementById("cover-open-study");
   if (stBtn && typeof onOpenStudy === "function") stBtn.addEventListener("click", onOpenStudy);
+  coverEl.querySelectorAll("[data-canon-order]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setCanonOrderPref(btn.dataset.canonOrder);
+      renderEntryCover(books, onOpenPassage, onOpenGuide, onOpenSources, onOpenAuth, onOpenStudy);
+    });
+  });
 }

@@ -58,7 +58,12 @@ def run(url: str, screenshot_dir: Path | None = None) -> dict:
             page.locator("#entry-cover .cover-title").wait_for(state="visible")
             assert page.locator("#entry-cover .cover-vision").is_visible(), "Expected Vision section on Cover"
             assert page.locator("#entry-cover .how-card").count() == 4, "Expected 4-step How It Works cards on Cover"
-            assert page.locator("#entry-cover .toc-book-btn").count() == 39, "Expected 39 books on Cover TOC"
+                        assert page.locator("#entry-cover .toc-book-btn").count() == 39, "Expected 39 books on Cover TOC"
+            assert page.locator("#entry-cover .toc-book-btn").last.get_attribute("data-cover-open-book") == "Mal", "Expected Malachi last in OT order"
+            page.locator("#entry-cover [data-canon-order="tanakh"]").click()
+            assert page.locator("#entry-cover .toc-book-btn").count() == 39, "Expected 39 books in Tanakh order"
+            assert page.locator("#entry-cover .toc-book-btn").last.get_attribute("data-cover-open-book") == "2Chr", "Expected 2 Chronicles last in Tanakh order"
+            page.locator("#entry-cover [data-canon-order="ot"]").click()
             checks.append("desktop: Cover shows Vision, 4-step How It Works, and 39-book TOC")
 
             page.locator('#entry-cover [data-cover-open-book="Gen"]').first.click()
