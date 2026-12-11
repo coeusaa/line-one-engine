@@ -210,7 +210,7 @@ def build_pdf() -> Path:
             print_background=True,
             display_header_footer=True,
             header_template='<div style="width:100%;font-size:8px;color:#6b6b76;padding:0 54px;display:flex;justify-content:space-between;font-family:sans-serif;"><span>LINE ONE — HEBREW BIBLE (OLD TESTAMENT)</span><span>TECHNICAL MANUAL &amp; ACADEMIC EXPOSITION</span></div>',
-            footer_template='<div style="width:100%;font-size:8px;color:#6b6b76;padding:0 54px;display:flex;justify-content:space-between;font-family:sans-serif;"><span>https://lineone.ioeval.com/methodology/ · 0% LLM · 946 SHA-256 Pinned Files</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>',
+            footer_template='<div style="width:100%;font-size:8px;color:#6b6b76;padding:0 54px;display:flex;justify-content:space-between;font-family:sans-serif;"><span>https://lineone.ioeval.com/methodology/ · 946 SHA-256 Pinned Files</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>',
             margin={"top": "0.78in", "bottom": "0.82in", "left": "0.72in", "right": "0.72in"},
         )
         b.close()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic regression diff harness for Line One Hebrew-to-English rules (0% LLM)."""
+"""Deterministic regression diff harness for Line One Hebrew-to-English rules."""
 
 from __future__ import annotations
 

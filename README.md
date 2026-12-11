@@ -9,7 +9,7 @@ Deterministic compilation engine, Westminster Hebrew syntax linearizer, leave-on
 ## Scope and Guarantees
 
 - **Corpus:** Complete 39-book Tanakh (929 chapters, 23,213 verses, 475,911 Hebrew and Biblical Aramaic morphemes).
-- **LLM Usage in Translation:** 0%. All lexical, morphological, syntactic, and statistical outputs are deterministic.
+- **Execution Model:** Deterministic rule-based morphosyntactic pipeline and corpus PMI ranker.
 - **Atom Conservation:** 0 conservation failures and 0 unresolved tokens across all 23,213 verses.
 - **Pinned Sources (`data/source_manifest.json`):** 946 SHA-256 verified files from WLC/OSHB (`morphhb`), Clear-Bible MACULA (Westminster Hebrew Syntax + UBS SDBH), Tyndale House Cambridge (`STEPBible-Data`), and Open Scriptures (`HebrewLexicon` 1906 Brown-Driver-Briggs + `AugIndex.xml`).
 

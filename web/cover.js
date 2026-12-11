@@ -143,7 +143,7 @@ function renderEntryCover(books, onOpenPassage, onOpenGuide, onOpenSources, onOp
   coverEl.innerHTML = `
     <div class="cover-shell">
       <div class="cover-hero">
-        <div class="cover-kicker">LINE ONE FAMILY · CANONICAL EDITION · 0% AI TRANSLATION</div>
+        <div class="cover-kicker">LINE ONE FAMILY · CANONICAL EDITION</div>
         <h1 class="cover-title">LINE ONE</h1>
         <p class="cover-subtitle">The Original Hebrew Bible <span>(Old Testament &amp; Tanakh)</span></p>
         <p class="cover-lead">A structural rendering of all 39 books—Genesis through Malachi—built to preserve the grammar, plurality, and lexical tension of the original Hebrew. Compiled 100% deterministically from pinned scholarly manuscripts and lexicons.</p>
@@ -212,14 +212,14 @@ function renderEntryCover(books, onOpenPassage, onOpenGuide, onOpenSources, onOp
 
       <section class="cover-section" aria-label="How Line One Works">
         <div class="section-head-row">
-          <h2>How Line One Works · 4 Verifiable Steps (0% AI Translation)</h2>
+          <h2>How Line One Works · 4 Verifiable Steps</h2>
           <button type="button" class="link-btn" id="cover-how-sources">Inspect SHA-256 Manifest →</button>
         </div>
         <div class="how-grid">
           <div class="how-card">
             <span class="how-step">01 · Pinned Sources</span>
             <strong>946 SHA-256 Scholarly Files</strong>
-            <p>Built from the <strong>Leningrad Codex (1008 AD)</strong>—the same Hebrew manuscript behind the ESV, NIV, NASB, and JPS—plus <strong>Westminster Theological Seminary</strong> (syntax), <strong>Tyndale House Cambridge</strong> (glosses &amp; variants), the <strong>United Bible Societies</strong> (word domains), and <strong>Oxford’s Brown-Driver-Briggs</strong>. No LLM ever generates a word.</p>
+            <p>Built from the <strong>Leningrad Codex (1008 AD)</strong>—the same Hebrew manuscript behind the ESV, NIV, NASB, and JPS—plus <strong>Westminster Theological Seminary</strong> (syntax), <strong>Tyndale House Cambridge</strong> (glosses &amp; variants), the <strong>United Bible Societies</strong> (word domains), and <strong>Oxford’s Brown-Driver-Briggs</strong>.</p>
           </div>
           <div class="how-card">
             <span class="how-step">02 · Zero Silent Loss</span>
@@ -256,7 +256,7 @@ function renderEntryCover(books, onOpenPassage, onOpenGuide, onOpenSources, onOp
       </section>
 
       <footer class="cover-provenance">
-        <div class="cover-stats">39 Books · 929 Chapters · 23,213 Verses · 475,911 Hebrew &amp; Aramaic Atoms · 946 SHA-256 Pinned Files · 0% LLM</div>
+        <div class="cover-stats">39 Books · 929 Chapters · 23,213 Verses · 475,911 Hebrew &amp; Aramaic Atoms · 946 SHA-256 Pinned Files</div>
         <div class="cover-auths">
           Same 1008 AD Leningrad Codex Hebrew manuscript behind the ESV, NIV, NASB &amp; JPS · Westminster Hebrew Syntax · Tyndale House, Cambridge · United Bible Societies · Oxford Brown-Driver-Briggs.
           <a class="link-btn" href="/methodology/">Methodology &amp; Technical Exposition (PDF)</a> ·

@@ -102,7 +102,7 @@ def main() -> None:
         for vid, txt in friction_examples[name]:
             print(f"    - {vid}: {txt}")
 
-    print("\n=== FLAGSHIP TORAH SAMPLES (0% LLM, Deterministic Westminster + Cantillation) ===")
+    print("\n=== FLAGSHIP TORAH SAMPLES (Deterministic Westminster + Cantillation) ===")
     for sid in SAMPLES:
         v = by_id.get(sid)
         if not v:

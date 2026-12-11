@@ -64,9 +64,9 @@ def provenance_payload() -> dict:
         "manifest": manifest,
         "lexical_policy": LEXICAL_POLICY,
         "notes": [
-            "Zero LLM-generated translations across all 39 Tanakh books (929 chapters / 23,213 verses) in the deterministic Westminster Syntax + TAHOT + SDBH + BDB engine.",
+            "Complete 39-book Tanakh corpus (929 chapters / 23,213 verses / 475,911 morphemes) compiled deterministically by the Westminster Syntax + TAHOT + SDBH + BDB engine.",
             "All glosses, morphology, syntax trees, semantic domains, LXX Greek parallels, and textual witness variants are derived deterministically from the four pinned scholarly datasets.",
-            "Probabilistic multiple-choice word rankings use deterministic leave-one-out Pointwise Mutual Information (PMI) over ±4-word neighbor collocations across all 23,213 Tanakh verses (0% LLM).",
-            "Genesis 1-2 retains an optional reversible curated overlay alongside the pure deterministic syntax-tree layer.",
+            "Contextual sense rankings use deterministic leave-one-out Pointwise Mutual Information (PMI) over ±4-word neighbor collocations across all 23,213 Tanakh verses.",
+            "Genesis 1-2 retains Maxwell's reversible curated overlay alongside the pure deterministic syntax-tree layer.",
         ],
     }

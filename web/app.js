@@ -281,7 +281,7 @@ async function loadChapter(chapter, focusVerseId = null, silentPrefetch = false)
     if (typeof saveReadingPosition === "function") saveReadingPosition(state.book, state.chapter, title);
     if (!silentPrefetch && typeof scheduleStudyStateSync === "function") scheduleStudyStateSync();
   }
-  els.footerStatus.textContent = `${title} ${state.chapter}${totalCh ? ` of ${totalCh}` : ""} · WLC + MACULA Westminster Syntax + Tyndale TAHOT + BDB + SDBH (0% LLM)`;
+  els.footerStatus.textContent = `${title} ${state.chapter}${totalCh ? ` of ${totalCh}` : ""} · WLC + MACULA Westminster Syntax + Tyndale TAHOT + BDB + SDBH`;
 
   if (els.toggleOverlay) els.toggleOverlay.hidden = true;
 
@@ -601,7 +601,7 @@ async function openSourcesModal() {
     <div class="signal-card explicit">
       <strong>Verified Deterministic Pipeline (${data.manifest?.checked_files || 0} SHA-256 Pinned Source Files)</strong>
       ${notes.map((n) => `<div>• ${escapeHtml(n)}</div>`).join("")}
-      <div style="margin-top:8px"><a class="link-btn" href="/methodology/">Methodology &amp; Source Specification</a> · <a class="link-btn" href="/methodology/Line-One-Technical-Exposition.pdf?v=5" target="_blank" rel="noopener">Technical Exposition (PDF)</a></div>
+      <div style="margin-top:8px"><a class="link-btn" href="/methodology/">Methodology &amp; Source Specification</a> · <a class="link-btn" href="/methodology/Line-One-Technical-Exposition.pdf?v=6" target="_blank" rel="noopener">Technical Exposition (PDF)</a></div>
     </div>
     <h3 style="margin:6px 0 0;font-size:14px">Admitted Scholarly Authorities</h3>
     ${srcCards}

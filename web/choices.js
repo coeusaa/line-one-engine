@@ -166,7 +166,7 @@ function renderSenseChoicesPanel(verse, part, st) {
       <div class="choices-head">
         <div>
           <strong>Ranked Meanings · Neighbor Co-occurrence</strong>
-          <div class="choices-sub">0% LLM · 39-Book Tanakh ±4-word PMI · click any meaning to swap inline</div>
+          <div class="choices-sub">39-Book Tanakh ±4-word PMI · click any meaning to swap inline</div>
         </div>
         ${resetBtn}
       </div>
@@ -203,7 +203,7 @@ function buildHoverPopoverHtml(verse, word, part, st) {
       </div>
       ${resetBtn}
     </div>
-    <div class="pop-sub">Pick meaning · 23,213-verse corpus PMI (0% LLM)</div>
+    <div class="pop-sub">Pick meaning · 23,213-verse corpus PMI</div>
     <div class="pop-choices">${rows}</div>`;
 }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic Masoretic WLC Hebrew normalizer, readable pronunciation guide & IPA generator (0% LLM)."""
+"""Deterministic Masoretic WLC Hebrew normalizer, readable pronunciation guide & IPA generator."""
 
 from __future__ import annotations
 

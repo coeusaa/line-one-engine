@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""100% deterministic leave-one-out Torah Corpus PMI neighbor-collocation sense ranker (0% LLM).
+"""Deterministic leave-one-out Tanakh Corpus PMI neighbor-collocation sense ranker.
 
 Computes smoothed leave-one-out Pointwise Mutual Information (PMI) across all 5,853 Torah verses
 (187 MACULA XML chapters, 125,807 Hebrew morph atoms) + UBS SDBH lexical domains + Open Scriptures

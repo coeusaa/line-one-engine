@@ -5,7 +5,7 @@ function buildLocalStudyMarkdown() {
     "# Line One — Personal Hebrew Bible Study Export",
     "",
     "- **Reader:** Local Device Workspace",
-    "- **Source:** https://lineone.ioeval.com/ (0% LLM · Pinned Scholarly Canon)",
+    "- **Source:** https://lineone.ioeval.com/ (Pinned Scholarly Canon)",
     "",
   ];
   const bms = Object.values(studyStore.bookmarks);

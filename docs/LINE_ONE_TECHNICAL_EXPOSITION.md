@@ -5,13 +5,13 @@
 **Methodology Specification:** https://lineone.ioeval.com/methodology/  
 **Source Repository:** https://github.com/coeusaa/line-one-engine  
 **SHA-256 Source Manifest:** https://lineone.ioeval.com/methodology/source_manifest.json  
-**Execution Model:** Deterministic rule-based and statistical pipeline; 946 SHA-256 pinned source files; 0% large language model (LLM) generation
+**Execution Model:** Deterministic rule-based and statistical pipeline; 946 SHA-256 pinned source files
 
 ---
 
 ## Abstract
 
-Line One is a deterministic translation and morphological-inspection system covering all 39 books of the Hebrew Bible (Genesis through Malachi). All textual, morphological, syntactic, lexical, and textual-critical outputs are compiled programmatically from four peer-reviewed academic datasets: the Westminster Leningrad Codex via the Open Scriptures Hebrew Bible (WLC/OSHB), Clear-Bible MACULA Hebrew (Westminster Hebrew Syntax and the United Bible Societies Semantic Dictionary of Biblical Hebrew), Tyndale House Cambridge STEPBible-Data (TAHOT, TEHMC, TIPNR), and the Open Scriptures Hebrew Lexicon (1906 Brown-Driver-Briggs, Strong’s concordance, and AugIndex). No generative language model is invoked at any stage of translation, syntax ordering, or gloss selection. Across all 23,213 verses (475,911 source morphemes), the build enforces an exact atom-conservation invariant (0 conservation failures, 0 unresolved tokens) and computes contextual sense rankings using a reproducible leave-one-out Pointwise Mutual Information (PMI) model over ±4-word neighborhoods across the Tanakh corpus. This document specifies the system’s source governance, morphosyntactic rules, statistical formulation, explicit lexical policy, scope limitations, and independent verification procedures.
+Line One is a deterministic translation and morphological-inspection system covering all 39 books of the Hebrew Bible (Genesis through Malachi). All textual, morphological, syntactic, lexical, and textual-critical outputs are compiled programmatically from four peer-reviewed academic datasets: the Westminster Leningrad Codex via the Open Scriptures Hebrew Bible (WLC/OSHB), Clear-Bible MACULA Hebrew (Westminster Hebrew Syntax and the United Bible Societies Semantic Dictionary of Biblical Hebrew), Tyndale House Cambridge STEPBible-Data (TAHOT, TEHMC, TIPNR), and the Open Scriptures Hebrew Lexicon (1906 Brown-Driver-Briggs, Strong’s concordance, and AugIndex). No generative language model is used at any stage of translation, syntax ordering, or gloss selection. Across all 23,213 verses (475,911 source morphemes), the build enforces an exact atom-conservation invariant (0 conservation failures, 0 unresolved tokens) and computes contextual sense rankings using a reproducible leave-one-out Pointwise Mutual Information (PMI) model over ±4-word neighborhoods across the Tanakh corpus. This document specifies the system’s source governance, morphosyntactic rules, statistical formulation, explicit lexical policy, scope limitations, and independent verification procedures.
 
 ---
 
@@ -78,7 +78,7 @@ In the **English** view, Westminster Hebrew Syntax trees are linearized through 
 
 ## 4. Corpus-Grounded Statistical Disambiguation (`scripts/sense_ranker.py`)
 
-Where scholarly lexicons record multiple candidate senses for a content-word lemma (noun, verb, adjective, or adverb), Line One ranks those candidates using a deterministic **leave-one-out Neighbor Pointwise Mutual Information (PMI)** model computed exclusively over the 23,213-verse Tanakh corpus (111,617 multi-choice atoms indexed). No neural weights or external language-model calls are used.
+Where scholarly lexicons record multiple candidate senses for a content-word lemma (noun, verb, adjective, or adverb), Line One ranks those candidates using a deterministic **leave-one-out Neighbor Pointwise Mutual Information (PMI)** model computed exclusively over the 23,213-verse Tanakh corpus (111,617 multi-choice atoms indexed).
 
 ### 4.1 Mathematical Specification
 
@@ -140,7 +140,7 @@ Divergences between the Leningrad Codex (Masoretic Text) and ancient witnesses�
 
 ### 5.3 Scope Limitations and Separation of Optional Audio Companions
 
-A deterministic morphosyntactic engine is bounded by design. It does not perform figurative idiom paraphrasing, cross-book discourse pragmatics, historical-critical commentary, or theological exegesis. The canonical biblical text layer is permanently restricted to 0% LLM generation. Any optional narrated study audio is maintained as a strictly separate companion layer constrained to these deterministic records.
+A deterministic morphosyntactic engine is bounded by design. It does not perform figurative idiom paraphrasing, cross-book discourse pragmatics, historical-critical commentary, or theological exegesis. Any optional narrated study audio is maintained as a strictly separate companion layer constrained to these deterministic records.
 
 ---
 

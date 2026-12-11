@@ -354,7 +354,7 @@ def export_study_markdown(user: dict[str, Any], dsn: str = DEFAULT_DSN) -> str:
         f"# Line One — Personal Hebrew Bible Study Export",
         f"",
         f"- **Reader:** {user.get('display_name') or user.get('email')}",
-        f"- **Source:** https://lineone.ioeval.com/ (0% LLM · Pinned Scholarly Canon)",
+        f"- **Source:** https://lineone.ioeval.com/ (Pinned Scholarly Canon)",
         f"",
     ]
     if snap["bookmarks"]:

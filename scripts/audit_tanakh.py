@@ -71,7 +71,7 @@ def main() -> None:
     print(f"  Unresolved words:      {len(unresolved)} {unresolved[:10]}")
     print(f"  Structural tags:       VARIANT={tags['VARIANT']} | VERS-DIFF={tags['VERS-DIFF']} | ELO-PL-VERB={tags['ELO-PL-VERB']} | INF-ABS={tags['INF-ABS']} | SDBH-AMBIG={tags['SDBH-AMBIG']}")
 
-    print("\n=== FLAGSHIP 39-BOOK TANAKH SAMPLES (0% LLM) ===")
+    print("\n=== FLAGSHIP 39-BOOK TANAKH SAMPLES ===")
     for sid in FLAGSHIPS:
         v = by_id.get(sid)
         if not v:
